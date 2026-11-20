@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to add a UPI pay button to a website without a payment gateway | ezyupi notes</title>
+<meta name="description" content="A plain-English guide to UPI pay links, QR codes and the April 2024 rule for personal UPI IDs, with a free copy-paste snippet.">
+<style>
+body{font:18px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1b;background:#f7f6f2;margin:0}
+main{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}h2{font-size:24px;margin-top:36px}
+.meta{color:#666;font-size:15px;margin-bottom:28px}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+pre{background:#fff;border:1px solid #e3e1da;border-radius:10px;padding:16px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #e3e1da;padding:8px;text-align:left}
+a{color:#0f6b4f}.note{background:#fff8dc;border-left:4px solid #e0b100;padding:12px 16px;border-radius:6px}
+footer{margin-top:48px;color:#666;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>How to add a UPI pay button to a website without a payment gateway</h1>
+<p class="meta">ezyupi notes · 20 November 2026</p>
+
+<p>If you sell a few things online, run classes, or take bookings, you don't always need a payment gateway to get paid by UPI. Every UPI app understands the same small link format, and you can put that link behind a button or inside a QR code. Here's how it works, where it breaks, and what to show so customers can always pay.</p>
+
+<h2>The link every UPI app reads</h2>
+<p>A UPI payment link looks like this:</p>
+<pre>upi://pay?pa=yourname@okaxis&amp;pn=Your%20Shop&amp;am=499.00&amp;cu=INR&amp;tn=Order%201042</pre>
+<table>
+<tr><th>Part</th><th>Meaning</th></tr>
+<tr><td><code>pa</code></td><td>Your UPI ID (required)</td></tr>
+<tr><td><code>pn</code></td><td>Your name or shop name</td></tr>
+<tr><td><code>am</code></td><td>The amount in rupees</td></tr>
+<tr><td><code>cu</code></td><td>Currency, always INR</td></tr>
+<tr><td><code>tn</code></td><td>A note the payer sees, like an order number</td></tr>
+</table>
+<p>Put the same string in a QR code and you have a UPI QR with the amount already filled in.</p>
+
+<h2>The catch: personal UPI IDs</h2>
+<p class="note">Since 1 April 2024, NPCI has asked UPI apps to block payments started from a link or button when the money goes to a <strong>personal</strong> UPI ID. Customers may see "This transaction may be risky". Links work reliably for verified merchant UPI IDs.</p>
+<p>So if you collect on a personal UPI ID, a button alone isn't enough. Show three things together:</p>
+<ol>
+<li><strong>A QR code</strong> for people on a laptop or another phone. Scanning with the camera isn't affected by the rule.</li>
+<li><strong>Your UPI ID as text</strong>, so people can paste it into their app's pay-to-UPI-ID option.</li>
+<li><strong>The button</strong>, which still works for merchant UPI IDs and is handy on mobile.</li>
+</ol>
+<p>One more limit worth knowing: a QR picked from the phone's gallery can pay a personal UPI ID at most ₹2,000.</p>
+
+<h2>A free copy-paste snippet</h2>
+<p>We published a tiny, dependency-free script that builds the link and prints your UPI ID under the button: <a href="https://github.com/ezyupi/upi-pay-button">upi-pay-button on GitHub</a> (MIT licensed).</p>
+<pre>&lt;div data-upi-pay data-pa="yourname@okaxis" data-pn="Your Shop"
+     data-am="499" data-tn="Order 1042"&gt;&lt;/div&gt;
+&lt;script src="upi-pay-button.js"&gt;&lt;/script&gt;</pre>
+
+<h2>If you don't want to touch code</h2>
+<p>Make a QR with the amount filled in, or a shareable page that shows the amount, the QR and your UPI ID together, with the free <a href="https://ezyupi.com/upi-payment-link-generator">UPI payment link generator</a> on ezyupi. Paste the link anywhere: WhatsApp, Instagram, email or your site. Money goes straight from the customer's UPI app to your bank.</p>
+
+<h2>Quick checklist</h2>
+<ul>
+<li>Double-check the UPI ID before you publish it. A typo can send money to someone else.</li>
+<li>Put an order number in the note so you can match payments in your passbook.</li>
+<li>Confirm payment in your bank app or SMS, never from a customer's screenshot.</li>
+</ul>
+
+<footer>Written by the team at <a href="https://ezyupi.com">ezyupi</a>, free UPI QR codes, GST invoices and payment links for Indian small businesses.</footer>
+</main>
+</body>
+</html>
