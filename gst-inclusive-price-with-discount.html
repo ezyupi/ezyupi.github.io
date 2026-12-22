@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GST-inclusive price with a discount: the order of the sums | ezyupi notes</title>
+<meta name="description" content="Worked examples for removing GST from an inclusive price after a discount.">
+<link rel="canonical" href="https://ezyupi.github.io/gst-inclusive-price-with-discount.html">
+<style>body{font:18px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1b;background:#f7f6f2;margin:0}main{max-width:720px;margin:0 auto;padding:40px 20px 80px}h1{font-size:34px;line-height:1.2;margin:0 0 8px}h2{font-size:24px;margin-top:36px}.meta{color:#666;font-size:15px;margin-bottom:28px}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}pre{background:#fff;border:1px solid #e3e1da;border-radius:10px;padding:16px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #e3e1da;padding:8px 10px;text-align:left;vertical-align:top}a{color:#0b6b43}footer{margin-top:48px;padding-top:20px;border-top:1px solid #e3e1da;color:#555;font-size:16px}</style>
+</head>
+<body><main>
+<h1>GST-inclusive price with a discount: the order of the sums</h1>
+<p class="meta">ezyupi notes · 22 December 2026</p>
+<p>You sell something at ₹1,000 including 18% GST and give ₹100 off. What goes on the bill? The order matters: discount first, then take the GST out.</p>
+<h2>The sums</h2>
+<ol><li>Price after discount: ₹1,000 − ₹100 = ₹900</li><li>Taxable value: ₹900 ÷ 1.18 = ₹762.71</li><li>GST: ₹900 − ₹762.71 = ₹137.29</li></ol>
+<p>Check it by going forward: 18% of ₹762.71 is ₹137.29, and the two add up to ₹900.</p>
+<h2>The usual mistake</h2>
+<p>Taking 18% of ₹900 gives ₹162, which is too much tax. An inclusive price is 118% of the taxable value, so you divide by 1.18 rather than multiply by 0.18.</p>
+<h2>Other rates</h2>
+<table><tr><th>Inclusive price</th><th>Rate</th><th>Divide by</th><th>Taxable value</th><th>GST</th></tr><tr><td>₹525</td><td>5%</td><td>1.05</td><td>₹500.00</td><td>₹25.00</td></tr><tr><td>₹1,180</td><td>18%</td><td>1.18</td><td>₹1,000.00</td><td>₹180.00</td></tr><tr><td>₹900</td><td>18%</td><td>1.18</td><td>₹762.71</td><td>₹137.29</td></tr></table>
+<p>To check a figure quickly, there's a calculator <a href="https://ezyupi.com/gst-calculator">here</a>. This is general information, not tax advice.</p>
+<footer><p><b>More notes</b></p><ul><li><a href="cgst-sgst-or-igst.html">CGST + SGST or IGST? How to tell from the bill</a></li><li><a href="invoice-numbers-for-small-business.html">Invoice numbers: a format that survives April</a></li><li><a href="lakh-crore-amount-in-words.html">Writing amounts in words: lakh, crore and paise</a></li></ul><p>Written by the team behind ezyupi. <a href="notes.html">All notes</a></p></footer>
+</main></body>
+</html>

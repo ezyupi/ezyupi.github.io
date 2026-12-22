@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice numbers: a format that survives April | ezyupi notes</title>
+<meta name="description" content="GST rules for invoice numbers, and a simple format that restarts cleanly each financial year.">
+<link rel="canonical" href="https://ezyupi.github.io/invoice-numbers-for-small-business.html">
+<style>body{font:18px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1b;background:#f7f6f2;margin:0}main{max-width:720px;margin:0 auto;padding:40px 20px 80px}h1{font-size:34px;line-height:1.2;margin:0 0 8px}h2{font-size:24px;margin-top:36px}.meta{color:#666;font-size:15px;margin-bottom:28px}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}pre{background:#fff;border:1px solid #e3e1da;border-radius:10px;padding:16px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #e3e1da;padding:8px 10px;text-align:left;vertical-align:top}a{color:#0b6b43}footer{margin-top:48px;padding-top:20px;border-top:1px solid #e3e1da;color:#555;font-size:16px}</style>
+</head>
+<body><main>
+<h1>Invoice numbers: a format that survives April</h1>
+<p class="meta">ezyupi notes · 22 December 2026</p>
+<p>Invoice numbers look trivial until your accountant asks why there are two invoices numbered 0001. A good format avoids that for good.</p>
+<h2>What GST rules ask for</h2>
+<ul><li>A consecutive series</li><li>Unique within a financial year (April to March)</li><li>At most 16 characters</li><li>Only letters, numbers, hyphens and slashes</li></ul>
+<h2>A format that fits</h2>
+<p><code>INV/2627/001</code> is 12 characters: a prefix, the financial year 2026-27, and a serial. In April it becomes <code>INV/2728/001</code>. The serial restarts and no number is ever repeated.</p>
+<h2>Three habits</h2>
+<ol><li><b>Never delete a cancelled invoice.</b> Mark it cancelled and keep the number, so the series has no unexplained gap.</li><li><b>Don't restart mid-year</b> because you changed software. Carry on from the last number.</li><li><b>Use a separate series for credit notes,</b> such as <code>CN/2627/001</code>.</li></ol>
+<p>If you make invoices in a browser at <a href="https://ezyupi.com/invoice-generator">ezyupi.com/invoice-generator</a>, the last number is remembered on that device and the next one is filled in. On a new device, check it before you send. General information, not tax advice.</p>
+<footer><p><b>More notes</b></p><ul><li><a href="lakh-crore-amount-in-words.html">Writing amounts in words: lakh, crore and paise</a></li><li><a href="upi-2000-limit-gallery-qr.html">&quot;You can pay up to ₹2,000&quot;: the gallery QR limit explained</a></li><li><a href="upi-payment-pending.html">UPI payment pending? What to do, and when the money comes back</a></li></ul><p>Written by the team behind ezyupi. <a href="notes.html">All notes</a></p></footer>
+</main></body>
+</html>

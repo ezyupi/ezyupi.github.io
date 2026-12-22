@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A QR from your account number and IFSC: when it works | ezyupi notes</title>
+<meta name="description" content="How a bank-account UPI QR is built, which apps may refuse it, and how to test it safely.">
+<link rel="canonical" href="https://ezyupi.github.io/account-number-qr-code.html">
+<style>body{font:18px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1b;background:#f7f6f2;margin:0}main{max-width:720px;margin:0 auto;padding:40px 20px 80px}h1{font-size:34px;line-height:1.2;margin:0 0 8px}h2{font-size:24px;margin-top:36px}.meta{color:#666;font-size:15px;margin-bottom:28px}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}pre{background:#fff;border:1px solid #e3e1da;border-radius:10px;padding:16px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #e3e1da;padding:8px 10px;text-align:left;vertical-align:top}a{color:#0b6b43}footer{margin-top:48px;padding-top:20px;border-top:1px solid #e3e1da;color:#555;font-size:16px}</style>
+</head>
+<body><main>
+<h1>A QR from your account number and IFSC: when it works</h1>
+<p class="meta">ezyupi notes · 22 December 2026</p>
+<p>You can take UPI payments without a UPI ID. UPI also accepts an account number with an IFSC, written as an address:</p>
+<pre>1234567890123@HDFC0001234.ifsc.npci</pre>
+<p>Put that in a UPI QR and many apps will pay straight into the account.</p>
+<h2>The catch</h2>
+<p>Some apps, PhonePe and Paytm among them, often refuse account-number codes. If your customers use a mix of apps, a normal UPI ID is safer. Treat the account QR as a stopgap.</p>
+<h2>Test it before you share it</h2>
+<ol><li>Scan it with your own UPI app and read the name. Don't pay yet.</li><li>If the name isn't yours, stop. One wrong digit can match a stranger's account.</li><li>If it says "invalid IFSC", check the fifth character. It's always the number zero, never the letter O.</li></ol>
+<h2>Where to find the details</h2>
+<p>The account number and IFSC are on your passbook, cheque book or bank app. Don't use the customer ID or the MICR code by mistake. There's a longer walkthrough <a href="https://ezyupi.com/guides/how-to-generate-qr-code-for-bank-account">here</a>.</p>
+<footer><p><b>More notes</b></p><ul><li><a href="bank-name-on-upi-screen.html">Why customers see your name and not your shop's</a></li><li><a href="payment-screenshot-is-not-proof.html">A payment screenshot is not a payment: a script for your staff</a></li><li><a href="upi-collect-requests-ended.html">Collect requests between people have ended: what that changes</a></li></ul><p>Written by the team behind ezyupi. <a href="notes.html">All notes</a></p></footer>
+</main></body>
+</html>
