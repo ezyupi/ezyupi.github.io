@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to put a UPI QR in a Word or Google Docs invoice | ezyupi notes</title>
+<meta name="description" content="Add a scan-to-pay code to an invoice template in Word or Google Docs, at a size that prints well and survives the export to PDF.">
+<link rel="canonical" href="https://ezyupi.github.io/upi-qr-in-word-or-google-docs-invoice.html">
+<style>body{font:18px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1b;background:#f7f6f2;margin:0}main{max-width:720px;margin:0 auto;padding:40px 20px 80px}h1{font-size:34px;line-height:1.2;margin:0 0 8px}h2{font-size:24px;margin-top:36px}.meta{color:#666;font-size:15px;margin-bottom:28px}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}pre{background:#fff;border:1px solid #e3e1da;border-radius:10px;padding:16px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #e3e1da;padding:8px 10px;text-align:left;vertical-align:top}a{color:#0b6b43}footer{margin-top:48px;padding-top:20px;border-top:1px solid #e3e1da;color:#555;font-size:16px}</style>
+</head>
+<body><main>
+<h1>How to put a UPI QR in a Word or Google Docs invoice</h1>
+<p class="meta">ezyupi notes · 23 December 2026</p>
+<p>You don't need billing software to send an invoice people can scan and pay. If you already have a template in Word or Google Docs, the QR is one more picture. The details below decide whether it scans.</p>
+<h2>First decide: one QR for every invoice, or a new one each time?</h2>
+<table><tr><th></th><th>Same QR in the template</th><th>New QR per invoice</th></tr><tr><td>Work each time</td><td>None</td><td>About a minute</td></tr><tr><td>Customer types the amount</td><td>Yes</td><td>No</td></tr><tr><td>Bill number in your statement</td><td>Only if they add it</td><td>Already there</td></tr><tr><td>Good for</td><td>Small, regular bills</td><td>Larger bills, new customers</td></tr></table>
+<p>For anything above a few hundred rupees I'd make a new one. A mistyped amount costs more time than the minute you saved.</p>
+<h2>Word</h2>
+<ol><li>Make the QR and download it. Word accepts SVG as well as PNG. SVG stays sharp at any size.</li><li>Put the cursor beside the total, then choose Insert, Pictures.</li><li>Set the width to 3 cm in Picture Format. Keep the proportions locked.</li><li>Set Wrap Text to In Line with Text, so it doesn't drift when you add a line item.</li><li>Export with Save as PDF, using the standard quality option and not the minimum size one.</li></ol>
+<h2>Google Docs</h2>
+<ol><li>Download the QR as a PNG, because Docs doesn't take SVG files. Pick a large one, at least 600 pixels wide.</li><li>Insert, Image, Upload from computer.</li><li>Open Image options and set the width to 3 cm.</li><li>File, Download, PDF.</li></ol>
+<h2>Where to put it</h2>
+<p>Next to the total, not in the footer. The eye goes to the total first. Leave clear white space around the code, at least the width of four of its small squares, and don't let a table border touch it.</p>
+<p>Under the code, write the UPI ID in text and the name the customer will see in their app. If the PDF is opened on a phone, they can't scan their own screen, so they need something to copy.</p>
+<h2>Test it like a customer</h2>
+<ol><li>Open the finished PDF on a computer and scan it from the screen.</li><li>Print one copy in black and white and scan that.</li><li>Check the name, the amount and the bill number before you send the first one.</li></ol>
+<p>You can make the code at <a href="https://ezyupi.com/">ezyupi.com</a>. If you'd rather not keep a template at all, the <a href="https://ezyupi.com/invoice-generator">free invoice generator</a> puts the items, the GST and the QR on one page.</p>
+<footer><p>More notes</p><ul><li><a href="two-partners-one-shop-upi-id.html">Two partners, one shop: whose UPI ID goes on the counter?</a></li><li><a href="changing-your-shop-upi-id.html">Changing your shop's UPI ID: a switch-over checklist</a></li></ul><p>Written by the team behind ezyupi. <a href="notes.html">All notes</a></p></footer>
+</main></body>
+</html>
