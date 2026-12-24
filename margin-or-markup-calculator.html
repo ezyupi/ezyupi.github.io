@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Margin or markup? Set a price from your cost | ezyupi notes</title>
+<meta name="description" content="Turn a cost and a target margin into a selling price, and see the matching markup.">
+<link rel="canonical" href="https://ezyupi.github.io/margin-or-markup-calculator.html">
+<style>body{font:18px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1b;background:#f7f6f2;margin:0}main{max-width:720px;margin:0 auto;padding:40px 20px 80px}h1{font-size:34px;line-height:1.2;margin:0 0 8px}h2{font-size:24px;margin-top:36px}a{color:#0b6b43}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:26px 0 16px}label{font-size:15px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between;gap:4px}input{font:600 20px system-ui,sans-serif;padding:10px 12px;border:1px solid #8a9a90;border-radius:8px;width:100%;box-sizing:border-box;background:#fff}table{border-collapse:collapse;width:100%;background:#fff}td{border:1px solid #e3e1da;padding:10px 12px}td:last-child{text-align:right;font-weight:700}#msg{color:#8a3b00}footer{margin-top:48px;padding-top:20px;border-top:1px solid #e3e1da;color:#555;font-size:16px}</style>
+</head>
+<body><main>
+<h1>Margin or markup? Set a price from your cost</h1>
+<p>Margin is profit as a share of the selling price. Markup is profit as a share of the cost. Mixing them up is a common way to price too low.</p>
+<form onsubmit="return false"><label>Cost (₹)<input data-k="cost" inputmode="decimal" value="80"></label><label>Margin you want (% of price)<input data-k="m" inputmode="decimal" value="20"></label></form>
+<p id="msg" role="alert"></p>
+<table><tbody id="out"><tr><td>Selling price</td><td>₹100</td></tr><tr><td>Profit per piece</td><td>₹20</td></tr><tr><td>Same thing as a markup</td><td>25%</td></tr></tbody></table>
+<h2>Why the two differ</h2><p>Add 20% to a cost of ₹80 and you get ₹96. That is a profit of ₹16 on a ₹96 sale, which is a margin of under 17%, not 20%. To keep 20% of the price you need to charge ₹100.</p><h2>If you charge GST</h2><p>Work out this price first, then add the tax on top. The tax is not your money, so leave it out of the margin. The <a href="https://ezyupi.com/gst-calculator">GST calculator</a> adds it for you.</p>
+<footer>Nothing you type leaves this page. See <a href="shop-calculators.html">all shop calculators</a>. Made by the team behind <a href="https://ezyupi.com/">ezyupi</a> with AI help.</footer>
+</main>
+<script>
+const R=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});const N=(n,d=2)=>n.toLocaleString('en-IN',{maximumFractionDigits:d});const up=n=>Math.ceil(n-1e-9);
+const calc=v=>{if(v.m>=100)return 'A margin must be below 100%.';const p=v.cost/(1-v.m/100);return [['Selling price',R(p)],['Profit per piece',R(p-v.cost)],['Same thing as a markup',N(v.cost?(p/v.cost-1)*100:0,1)+'%']]};
+const out=document.getElementById("out"),msg=document.getElementById("msg");
+function show(){const v={};let ok=true;document.querySelectorAll("[data-k]").forEach(i=>{const x=Number(i.value.replace(/,/g,"").trim()||NaN);if(!isFinite(x)||x<0)ok=false;v[i.dataset.k]=x});const r=ok?calc(v):"Fill every box with a number, zero or more.";const bad=typeof r==="string";msg.textContent=bad?r:"";out.replaceChildren(...(bad?[]:r).map(([a,b])=>{const t=document.createElement("tr");for(const c of [a,b]){const d=document.createElement("td");d.textContent=c;t.append(d)}return t}))}
+document.querySelector("form").addEventListener("input",show);show();
+</script>
+</body>
+</html>

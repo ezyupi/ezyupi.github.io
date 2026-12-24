@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How many do I need to sell to break even? | ezyupi notes</title>
+<meta name="description" content="Find how many pieces a month and a day cover your rent, wages and other fixed costs.">
+<link rel="canonical" href="https://ezyupi.github.io/break-even-calculator.html">
+<style>body{font:18px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1b;background:#f7f6f2;margin:0}main{max-width:720px;margin:0 auto;padding:40px 20px 80px}h1{font-size:34px;line-height:1.2;margin:0 0 8px}h2{font-size:24px;margin-top:36px}a{color:#0b6b43}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:26px 0 16px}label{font-size:15px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between;gap:4px}input{font:600 20px system-ui,sans-serif;padding:10px 12px;border:1px solid #8a9a90;border-radius:8px;width:100%;box-sizing:border-box;background:#fff}table{border-collapse:collapse;width:100%;background:#fff}td{border:1px solid #e3e1da;padding:10px 12px}td:last-child{text-align:right;font-weight:700}#msg{color:#8a3b00}footer{margin-top:48px;padding-top:20px;border-top:1px solid #e3e1da;color:#555;font-size:16px}</style>
+</head>
+<body><main>
+<h1>How many do I need to sell to break even?</h1>
+<p>Rent and wages are due whether you sell one cup or a thousand. This works out how many sales pay for them.</p>
+<form onsubmit="return false"><label>Fixed costs a month (₹)<input data-k="fix" inputmode="decimal" value="30000"></label><label>Price of one (₹)<input data-k="price" inputmode="decimal" value="20"></label><label>Ingredients or stock for one (₹)<input data-k="cost" inputmode="decimal" value="8"></label><label>Days open a month<input data-k="days" inputmode="decimal" value="26"></label></form>
+<p id="msg" role="alert"></p>
+<table><tbody id="out"><tr><td>Left from each sale</td><td>₹12</td></tr><tr><td>Sales needed a month</td><td>2,500</td></tr><tr><td>Sales needed a day</td><td>97</td></tr><tr><td>Takings on such a day</td><td>₹1,940</td></tr></tbody></table>
+<h2>What to count as fixed</h2><ul><li>Rent, wages, phone and internet</li><li>Loan instalments</li><li>The basic part of the electricity bill</li><li>Your own pay. If you leave it out, breaking even means you worked for free.</li></ul><p>Check the daily number against real sales for a week. If most of your sales are on UPI, the app history already has the count, and <a href="https://ezyupi.com/upi-qr-code-standee">one clear QR on the counter</a> keeps it in one place.</p>
+<footer>Nothing you type leaves this page. See <a href="shop-calculators.html">all shop calculators</a>. Made by the team behind <a href="https://ezyupi.com/">ezyupi</a> with AI help.</footer>
+</main>
+<script>
+const R=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});const N=(n,d=2)=>n.toLocaleString('en-IN',{maximumFractionDigits:d});const up=n=>Math.ceil(n-1e-9);
+const calc=v=>{const g=v.price-v.cost;if(g<=0)return 'The price has to be higher than the cost of one.';if(!v.days)return 'Enter at least one day.';const q=up(v.fix/g);return [['Left from each sale',R(g)],['Sales needed a month',N(q,0)],['Sales needed a day',N(up(q/v.days),0)],['Takings on such a day',R(up(q/v.days)*v.price)]]};
+const out=document.getElementById("out"),msg=document.getElementById("msg");
+function show(){const v={};let ok=true;document.querySelectorAll("[data-k]").forEach(i=>{const x=Number(i.value.replace(/,/g,"").trim()||NaN);if(!isFinite(x)||x<0)ok=false;v[i.dataset.k]=x});const r=ok?calc(v):"Fill every box with a number, zero or more.";const bad=typeof r==="string";msg.textContent=bad?r:"";out.replaceChildren(...(bad?[]:r).map(([a,b])=>{const t=document.createElement("tr");for(const c of [a,b]){const d=document.createElement("td");d.textContent=c;t.append(d)}return t}))}
+document.querySelector("form").addEventListener("input",show);show();
+</script>
+</body>
+</html>

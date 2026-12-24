@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does a discount do to your profit? | ezyupi notes</title>
+<meta name="description" content="Enter your cost, price and discount to see the profit you give up and how many more pieces you must sell to make up for it.">
+<link rel="canonical" href="https://ezyupi.github.io/discount-profit-calculator.html">
+<style>body{font:18px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1b;background:#f7f6f2;margin:0}main{max-width:720px;margin:0 auto;padding:40px 20px 80px}h1{font-size:34px;line-height:1.2;margin:0 0 8px}h2{font-size:24px;margin-top:36px}a{color:#0b6b43}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:26px 0 16px}label{font-size:15px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between;gap:4px}input{font:600 20px system-ui,sans-serif;padding:10px 12px;border:1px solid #8a9a90;border-radius:8px;width:100%;box-sizing:border-box;background:#fff}table{border-collapse:collapse;width:100%;background:#fff}td{border:1px solid #e3e1da;padding:10px 12px}td:last-child{text-align:right;font-weight:700}#msg{color:#8a3b00}footer{margin-top:48px;padding-top:20px;border-top:1px solid #e3e1da;color:#555;font-size:16px}</style>
+</head>
+<body><main>
+<h1>What does a discount do to your profit?</h1>
+<p>A discount comes off the price, but your cost stays the same. The whole cut comes out of your profit, so a small-looking offer can cost a lot.</p>
+<form onsubmit="return false"><label>What one piece costs you (₹)<input data-k="cost" inputmode="decimal" value="60"></label><label>Usual price (₹)<input data-k="price" inputmode="decimal" value="100"></label><label>Discount (%)<input data-k="off" inputmode="decimal" value="10"></label><label>Pieces sold in a usual week<input data-k="n" inputmode="decimal" value="50"></label></form>
+<p id="msg" role="alert"></p>
+<table><tbody id="out"><tr><td>Offer price</td><td>₹90</td></tr><tr><td>Profit per piece, before</td><td>₹40</td></tr><tr><td>Profit per piece, on offer</td><td>₹30</td></tr><tr><td>Pieces to sell for the same weekly profit</td><td>67</td></tr></tbody></table>
+<h2>Before you put up the sign</h2><ul><li>Ask whether the extra customers are likely. If you need 67 sales instead of 50, is there footfall for 17 more?</li><li>Try an offer on slow stock first, where some money back is better than none.</li><li>Give the offer an end date and write it on the sign.</li></ul><p>For a fixed offer price, you can make a <a href="https://ezyupi.com/">UPI QR code with the amount filled in</a> so nobody types the old price.</p>
+<footer>Nothing you type leaves this page. See <a href="shop-calculators.html">all shop calculators</a>. Made by the team behind <a href="https://ezyupi.com/">ezyupi</a> with AI help.</footer>
+</main>
+<script>
+const R=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});const N=(n,d=2)=>n.toLocaleString('en-IN',{maximumFractionDigits:d});const up=n=>Math.ceil(n-1e-9);
+const calc=v=>{const p=v.price*(1-v.off/100),a=v.price-v.cost,b=p-v.cost;if(a<=0)return 'The usual price has to be higher than the cost.';if(b<=0)return 'At that discount you sell at or below cost.';return [['Offer price',R(p)],['Profit per piece, before',R(a)],['Profit per piece, on offer',R(b)],['Pieces to sell for the same weekly profit',N(up(v.n*a/b),0)]]};
+const out=document.getElementById("out"),msg=document.getElementById("msg");
+function show(){const v={};let ok=true;document.querySelectorAll("[data-k]").forEach(i=>{const x=Number(i.value.replace(/,/g,"").trim()||NaN);if(!isFinite(x)||x<0)ok=false;v[i.dataset.k]=x});const r=ok?calc(v):"Fill every box with a number, zero or more.";const bad=typeof r==="string";msg.textContent=bad?r:"";out.replaceChildren(...(bad?[]:r).map(([a,b])=>{const t=document.createElement("tr");for(const c of [a,b]){const d=document.createElement("td");d.textContent=c;t.append(d)}return t}))}
+document.querySelector("form").addEventListener("input",show);show();
+</script>
+</body>
+</html>

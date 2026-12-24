@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When should I reorder stock? | ezyupi notes</title>
+<meta name="description" content="Find the stock level at which to reorder, from daily sales, delivery time and a few spare days.">
+<link rel="canonical" href="https://ezyupi.github.io/when-to-reorder-stock.html">
+<style>body{font:18px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1b;background:#f7f6f2;margin:0}main{max-width:720px;margin:0 auto;padding:40px 20px 80px}h1{font-size:34px;line-height:1.2;margin:0 0 8px}h2{font-size:24px;margin-top:36px}a{color:#0b6b43}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:26px 0 16px}label{font-size:15px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between;gap:4px}input{font:600 20px system-ui,sans-serif;padding:10px 12px;border:1px solid #8a9a90;border-radius:8px;width:100%;box-sizing:border-box;background:#fff}table{border-collapse:collapse;width:100%;background:#fff}td{border:1px solid #e3e1da;padding:10px 12px}td:last-child{text-align:right;font-weight:700}#msg{color:#8a3b00}footer{margin-top:48px;padding-top:20px;border-top:1px solid #e3e1da;color:#555;font-size:16px}</style>
+</head>
+<body><main>
+<h1>When should I reorder stock?</h1>
+<p>Order too late and the shelf is empty. Order too early and your money sits in boxes. This gives the number to watch for.</p>
+<form onsubmit="return false"><label>Pieces in stock now<input data-k="st" inputmode="decimal" value="120"></label><label>Pieces sold a day<input data-k="day" inputmode="decimal" value="9"></label><label>Days for delivery<input data-k="lead" inputmode="decimal" value="4"></label><label>Spare days to keep<input data-k="safe" inputmode="decimal" value="3"></label></form>
+<p id="msg" role="alert"></p>
+<table><tbody id="out"><tr><td>Stock will last</td><td>13.3 days</td></tr><tr><td>Reorder when stock falls to</td><td>63 pieces</td></tr><tr><td>So order</td><td>in about 6 days</td></tr></tbody></table>
+<h2>Choosing the spare days</h2><ul><li>A supplier who is often late: keep more.</li><li>Milk, bread and anything that spoils: keep fewer.</li><li>Before a festival, use the daily sales from last year's festival week, not from last week.</li></ul><h2>A trick without a computer</h2><p>Put a marker card in the pile at the reorder level. When you reach the card, order. Keep the supplier's UPI ID on the back, and <a href="https://ezyupi.com/upi-id-checker">check it for typing mistakes</a> once.</p>
+<footer>Nothing you type leaves this page. See <a href="shop-calculators.html">all shop calculators</a>. Made by the team behind <a href="https://ezyupi.com/">ezyupi</a> with AI help.</footer>
+</main>
+<script>
+const R=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});const N=(n,d=2)=>n.toLocaleString('en-IN',{maximumFractionDigits:d});const up=n=>Math.ceil(n-1e-9);
+const calc=v=>{if(!v.day)return 'Enter how many you sell in a day.';const r=up(v.day*(v.lead+v.safe)),w=Math.floor((v.st-r)/v.day);return [['Stock will last',N(v.st/v.day,1)+' days'],['Reorder when stock falls to',N(r,0)+' pieces'],['So order',w<1?'today':'in about '+N(w,0)+(w===1?' day':' days')]]};
+const out=document.getElementById("out"),msg=document.getElementById("msg");
+function show(){const v={};let ok=true;document.querySelectorAll("[data-k]").forEach(i=>{const x=Number(i.value.replace(/,/g,"").trim()||NaN);if(!isFinite(x)||x<0)ok=false;v[i.dataset.k]=x});const r=ok?calc(v):"Fill every box with a number, zero or more.";const bad=typeof r==="string";msg.textContent=bad?r:"";out.replaceChildren(...(bad?[]:r).map(([a,b])=>{const t=document.createElement("tr");for(const c of [a,b]){const d=document.createElement("td");d.textContent=c;t.append(d)}return t}))}
+document.querySelector("form").addEventListener("input",show);show();
+</script>
+</body>
+</html>

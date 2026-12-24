@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interest on a late payment | ezyupi notes</title>
+<meta name="description" content="Simple interest on an overdue invoice, by amount, yearly rate and days late.">
+<link rel="canonical" href="https://ezyupi.github.io/late-payment-interest-calculator.html">
+<style>body{font:18px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1b;background:#f7f6f2;margin:0}main{max-width:720px;margin:0 auto;padding:40px 20px 80px}h1{font-size:34px;line-height:1.2;margin:0 0 8px}h2{font-size:24px;margin-top:36px}a{color:#0b6b43}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:26px 0 16px}label{font-size:15px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between;gap:4px}input{font:600 20px system-ui,sans-serif;padding:10px 12px;border:1px solid #8a9a90;border-radius:8px;width:100%;box-sizing:border-box;background:#fff}table{border-collapse:collapse;width:100%;background:#fff}td{border:1px solid #e3e1da;padding:10px 12px}td:last-child{text-align:right;font-weight:700}#msg{color:#8a3b00}footer{margin-top:48px;padding-top:20px;border-top:1px solid #e3e1da;color:#555;font-size:16px}</style>
+</head>
+<body><main>
+<h1>Interest on a late payment</h1>
+<p>If your terms include interest on late payment, this gives the figure. It uses simple interest, counted by the day.</p>
+<form onsubmit="return false"><label>Amount overdue (₹)<input data-k="amt" inputmode="decimal" value="25000"></label><label>Interest rate (% a year)<input data-k="rate" inputmode="decimal" value="12"></label><label>Days late<input data-k="days" inputmode="decimal" value="45"></label></form>
+<p id="msg" role="alert"></p>
+<table><tbody id="out"><tr><td>Interest so far</td><td>₹369.86</td></tr><tr><td>Each extra day adds</td><td>₹8.22</td></tr><tr><td>Total now due</td><td>₹25,369.86</td></tr></tbody></table>
+<h2>Can you charge it?</h2><p>Only if the customer agreed to it, for example in a signed quote or in terms they accepted before the work. Some registered small businesses have extra rights under the law on delayed payments. Ask an accountant whether that covers you.</p><h2>Using it without losing the customer</h2><ul><li>Send a plain reminder first, with the invoice attached.</li><li>Show the interest as a separate line, so it can be waived.</li><li>Offer to drop it if the invoice is paid by a set date.</li></ul><p>Put the rate and due date on every bill. The <a href="https://ezyupi.com/invoice-generator">free invoice generator</a> has room for terms.</p>
+<footer>Nothing you type leaves this page. See <a href="shop-calculators.html">all shop calculators</a>. Made by the team behind <a href="https://ezyupi.com/">ezyupi</a> with AI help.</footer>
+</main>
+<script>
+const R=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});const N=(n,d=2)=>n.toLocaleString('en-IN',{maximumFractionDigits:d});const up=n=>Math.ceil(n-1e-9);
+const calc=v=>{const x=v.amt*v.rate/100*v.days/365;return [['Interest so far',R(x)],['Each extra day adds',R(v.amt*v.rate/36500)],['Total now due',R(v.amt+x)]]};
+const out=document.getElementById("out"),msg=document.getElementById("msg");
+function show(){const v={};let ok=true;document.querySelectorAll("[data-k]").forEach(i=>{const x=Number(i.value.replace(/,/g,"").trim()||NaN);if(!isFinite(x)||x<0)ok=false;v[i.dataset.k]=x});const r=ok?calc(v):"Fill every box with a number, zero or more.";const bad=typeof r==="string";msg.textContent=bad?r:"";out.replaceChildren(...(bad?[]:r).map(([a,b])=>{const t=document.createElement("tr");for(const c of [a,b]){const d=document.createElement("td");d.textContent=c;t.append(d)}return t}))}
+document.querySelector("form").addEventListener("input",show);show();
+</script>
+</body>
+</html>

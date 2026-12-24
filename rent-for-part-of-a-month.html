@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rent for part of a month | ezyupi notes</title>
+<meta name="description" content="Split a monthly rent by days when a tenant moves in or out mid-month.">
+<link rel="canonical" href="https://ezyupi.github.io/rent-for-part-of-a-month.html">
+<style>body{font:18px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1b;background:#f7f6f2;margin:0}main{max-width:720px;margin:0 auto;padding:40px 20px 80px}h1{font-size:34px;line-height:1.2;margin:0 0 8px}h2{font-size:24px;margin-top:36px}a{color:#0b6b43}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:26px 0 16px}label{font-size:15px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between;gap:4px}input{font:600 20px system-ui,sans-serif;padding:10px 12px;border:1px solid #8a9a90;border-radius:8px;width:100%;box-sizing:border-box;background:#fff}table{border-collapse:collapse;width:100%;background:#fff}td{border:1px solid #e3e1da;padding:10px 12px}td:last-child{text-align:right;font-weight:700}#msg{color:#8a3b00}footer{margin-top:48px;padding-top:20px;border-top:1px solid #e3e1da;color:#555;font-size:16px}</style>
+</head>
+<body><main>
+<h1>Rent for part of a month</h1>
+<p>When someone moves in on the 15th, the fair rent is the monthly rent divided by the days in that month, times the days they had the room.</p>
+<form onsubmit="return false"><label>Monthly rent (₹)<input data-k="rent" inputmode="decimal" value="12000"></label><label>Days in that month<input data-k="dim" inputmode="decimal" value="31"></label><label>Days to charge<input data-k="stay" inputmode="decimal" value="17"></label></form>
+<p id="msg" role="alert"></p>
+<table><tbody id="out"><tr><td>Rent per day</td><td>₹387.10</td></tr><tr><td>Rent for those days</td><td>₹6,580.65</td></tr><tr><td>Rounded to the rupee</td><td>₹6,581</td></tr></tbody></table>
+<h2>Two details to settle first</h2><ul><li>Does the day of moving in count? Usually yes, if the room was handed over that day.</li><li>Do you divide by the real days in the month, or always by 30? Both are used. Check the agreement and use the same rule for moving in and moving out.</li></ul><h2>Put it in writing</h2><p>Send the dates with the amount, such as “15 to 31 January, 17 days”. The tenant can check it, and you will both remember it next year. If rent goes over a UPI limit, see <a href="https://ezyupi.com/guides/upi-transaction-limits">how the limits work</a>.</p>
+<footer>Nothing you type leaves this page. See <a href="shop-calculators.html">all shop calculators</a>. Made by the team behind <a href="https://ezyupi.com/">ezyupi</a> with AI help.</footer>
+</main>
+<script>
+const R=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});const N=(n,d=2)=>n.toLocaleString('en-IN',{maximumFractionDigits:d});const up=n=>Math.ceil(n-1e-9);
+const calc=v=>{if(!v.dim||v.stay>v.dim)return 'Days to charge cannot be more than the days in the month.';const d=v.rent/v.dim;return [['Rent per day',R(d)],['Rent for those days',R(d*v.stay)],['Rounded to the rupee',R(Math.round(d*v.stay))]]};
+const out=document.getElementById("out"),msg=document.getElementById("msg");
+function show(){const v={};let ok=true;document.querySelectorAll("[data-k]").forEach(i=>{const x=Number(i.value.replace(/,/g,"").trim()||NaN);if(!isFinite(x)||x<0)ok=false;v[i.dataset.k]=x});const r=ok?calc(v):"Fill every box with a number, zero or more.";const bad=typeof r==="string";msg.textContent=bad?r:"";out.replaceChildren(...(bad?[]:r).map(([a,b])=>{const t=document.createElement("tr");for(const c of [a,b]){const d=document.createElement("td");d.textContent=c;t.append(d)}return t}))}
+document.querySelector("form").addEventListener("input",show);show();
+</script>
+</body>
+</html>
